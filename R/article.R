@@ -395,14 +395,17 @@ pihph_article <- function(..., keep_tex = TRUE, latex_engine = "xelatex",
 }
 
 #' @section `plos_article`: Format for creating submissions to PLOS
-#'   journals. Adapted from <https://journals.plos.org/ploscompbiol/s/latex>.
+#'   journals. Adapted from <https://journals.plos.org/plosone/s/latex>.
 #' @export
 #' @rdname article
-plos_article <- function(..., keep_tex = TRUE,
+plos_article <- function(..., keep_tex = TRUE, citation_package = "default",
                          md_extensions = c("-autolink_bare_uris")) {
   pdf_document_format(
     "plos",
-    keep_tex = keep_tex, md_extensions = md_extensions, ...
+    keep_tex = keep_tex,
+    citation_package = citation_package,
+    md_extensions = md_extensions,
+    ...
   )
 }
 
