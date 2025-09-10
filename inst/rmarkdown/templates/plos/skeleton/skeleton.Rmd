@@ -1,20 +1,64 @@
 ---
 title: Title of submission to PLOS journal
 author:
-  - name: Alice Anonymous
-    email: alice@example.com
-    affiliation: Some Institute of Technology
-    corresponding: alice@example.com
-  - name: Bob Security
-    email: bob@example.com
-    affiliation: 
-      - Another University
-      - Some Institute of Technology
-address:
-  - code: Some Institute of Technology
-    address: Department 1, Street, City, State, Zip
-  - code: Another University
-    address: Department 2, Street, City, State, Zip
+  - name: Name1 Surname
+    email: name1@xyz
+    primary-equal-contributor: true
+    affil-id: 
+      - 1
+      - 2
+    
+  - name: Name2 Surname
+    email: name2@xyz
+    primary-equal-contributor: true
+    affil-id: 2
+    
+  - name: Name3 Surname
+    email: name3@xyz
+    affil-id: 
+      - 2
+      - 3
+      
+  - name: Name4 Surname
+    email: name4@xyz
+    deceased: true
+    affil-id: 2
+    
+  - name: Name5 Surname
+    email: name5@xyz
+    additional-equal-contributor: true
+    affil-id: 2
+    
+  - name: Name6 Surname
+    email: name6@xyz
+    additional-equal-contributor: true
+    affil-id: 
+      - 1
+      - 2
+    
+  - name: Name7 Surname
+    email: name7@xyz
+    corresponding: true
+    affil-id:
+      - 1
+      - 2
+      - 3
+    
+  - name: lorem Ipsum Consortium
+    group-author: yes
+
+affiliations: 
+  - id: 1
+    name: Affiliation Dept/Program/Center, Institution Name, City, State, Country
+  - id: 2
+    name: Affiliation Dept/Program/Center, Institution Name, City, State, Country
+  - id: 3
+    name: Affiliation Dept/Program/Center, Institution Name, City, State, Country
+
+primary-equal-contribution-note: These authors contributed equally to this work.
+additional-equal-contribution-note: These authors also contributed equally to this work.
+deceased-author-note: Deceased.
+group-author-note: Membership list can be found in the Acknowledgments section.
 abstract: |
   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur eget porta erat. Morbi consectetur est vel gravida pretium. Suspendisse ut dui eu ante cursus gravida non sed sem. Nullam sapien tellus, commodo id velit id, eleifend volutpat quam. Phasellus mauris velit, dapibus finibus elementum vel, pulvinar non tellus. Nunc pellentesque pretium diam, quis maximus dolor faucibus id. Nunc convallis sodales ante, ut ullamcorper est egestas vitae. Nam sit amet enim ultrices, ultrices elit pulvinar, volutpat risus.
   
@@ -22,9 +66,12 @@ author_summary: |
   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur eget porta erat. Morbi consectetur est vel gravida pretium. Suspendisse ut dui eu ante cursus gravida non sed sem. Nullam sapien tellus, commodo id velit id, eleifend volutpat quam. Phasellus mauris velit, dapibus finibus elementum vel, pulvinar non tellus. Nunc pellentesque pretium diam, quis maximus dolor faucibus id. Nunc convallis sodales ante, ut ullamcorper est egestas vitae. Nam sit amet enim ultrices, ultrices elit pulvinar, volutpat risus.
 
 bibliography: mybibfile.bib
-output: rticles::plos_article
+biblio-style: vancouver
+output: 
+  rticles::plos_article:
+    citation_package: natbib
 # plos.csl can be download and used locally
-csl: http://www.zotero.org/styles/plos
+# csl: http://www.zotero.org/styles/plos
 ---
 
 _Text based on plos sample manuscript, see <https://journals.plos.org/ploscompbiol/s/latex>_
@@ -38,6 +85,40 @@ A list
 - Item 1
 - Item 2
 
-Here are two sample references: @Feynman1963118 [@Dirac1953888].
+Here are two sample references: [@bib1;@bib2].
+
+# Biblio Style
+
+In this template we have used the CSL file made for PLOS One. Because this CSL file works
+nicely with `pandoc-citeproc` citation manager. Although, PLOS One latex templates provides 
+its own BST (BibTex style) file `plos2025.bst`, this needs the latex package `cite`. But 
+pandoc does not have native support for `cite`. 
+
+If journal editor requires using the `cite` package, you can follow the following steps,
+
+1. Change the YAML section as,
+
+  ```
+  biblio-style: vancouver
+  output: 
+    rticles::plos_article:
+      citation_package: natbib
+  ```
+  This will generate a tex file with `\citep` command to include the in-text citaitons
+
+2. Then we need to modify the tex file iteself.
+3. Uncomment the line `\usepackage{cite}`
+4. Update the bibliographystyle line with `\bibliographystyle{plos2025}`
+5. Remove the line `\usepackage{natbib}`
+6. Replace the natbib citation commands (i.e. `\citep`) with `\cite` command from the
+`cite` pacakge.
+7. Then compile the latex file. As an R user, you may like to use the R package 
+`tinytex`  for latex file compilation, i.e. `tinytex::latexmk("latex_file.tex")`
+
+
+<!-- Adding the `\nolinenumbers` command before the References section to remove  -->
+<!-- line numbering in bibliography -->
+\nolinenumbers
 
 # References {#references .unnumbered}
+
