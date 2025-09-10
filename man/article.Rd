@@ -128,7 +128,12 @@ pihph_article(
   citation_package = "biblatex"
 )
 
-plos_article(..., keep_tex = TRUE, md_extensions = c("-autolink_bare_uris"))
+plos_article(
+  ...,
+  keep_tex = TRUE,
+  citation_package = "default",
+  md_extensions = c("-autolink_bare_uris")
+)
 
 pnas_article(..., keep_tex = TRUE)
 
@@ -347,7 +352,7 @@ template.
 
 \section{\code{plos_article}}{
  Format for creating submissions to PLOS
-journals. Adapted from \url{https://journals.plos.org/ploscompbiol/s/latex}.
+journals. Adapted from \url{https://journals.plos.org/plosone/s/latex}.
 }
 
 \section{\code{pnas_article}}{
